@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Rwanda — The Land of a Thousand Hills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #0a5c36;
+      --green-mid:    #0f6e56;
+      --green-light:  #1d9e75;
+      --green-pale:   #E1F5EE;
+      --green-soft:   #9FE1CB;
+      --gold:         #c9a84c;
+      --cream:        #faf8f3;
+      --text:         #1a1a1a;
+      --text-muted:   #6b7280;
+      --border:       rgba(0,0,0,0.08);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+      --radius:       12px;
+      --radius-lg:    20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(250,248,243,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: 64px;
+      display: flex; align-items: center;
+      padding: 0 40px;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700;
+      color: var(--green-dark);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+    .nav-cta {
+      background: var(--green-dark); color: white;
+      padding: 10px 22px; border-radius: 8px;
+      font-size: 14px; font-weight: 500;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--green-mid); }
+
+    /* ─── HERO ─── */
+    .hero {
+      height: 100vh; min-height: 640px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1609198093173-14fc7c8fcd15?w=1600&q=85');
+      background-size: cover; background-position: center;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(5,35,18,0.6) 0%, rgba(5,35,18,0.45) 60%, rgba(5,35,18,0.75) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      color: white; padding: 0 24px;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green-soft); font-weight: 500;
+      margin-bottom: 18px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8vw, 88px);
+      font-weight: 700; line-height: 1.05;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero h1 em { color: var(--green-soft); font-style: normal; }
+    .hero p {
+      font-size: 18px; opacity: 0.88;
+      max-width: 520px; margin: 0 auto 36px;
+      font-weight: 300; line-height: 1.7;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-hero-primary {
+      background: var(--green-soft); color: var(--green-dark);
+      padding: 14px 32px; border-radius: 8px;
+      font-weight: 500; font-size: 15px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn-hero-primary:hover { background: white; transform: translateY(-2px); }
+    .btn-hero-outline {
+      background: transparent; color: white;
+      padding: 14px 32px; border-radius: 8px;
+      font-weight: 500; font-size: 15px;
+      text-decoration: none; border: 1.5px solid rgba(255,255,255,0.5);
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .btn-hero-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      z-index: 2; color: white; opacity: 0.6;
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px; height: 40px; background: white;
+      animation: scrollLine 1.5s ease infinite;
+    }
+    @keyframes scrollLine { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.3)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--green-dark); color: white;
+      display: flex; justify-content: center;
+    }
+    .stat {
+      padding: 22px 40px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 26px; font-weight: 700;
+      color: var(--green-soft);
+    }
+    .stat-lbl { font-size: 12px; opacity: 0.7; margin-top: 2px; letter-spacing: 0.5px; }
+
+    /* ─── SECTION COMMONS ─── */
+    .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+    .sec-eyebrow {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px;
+      color: var(--green-light); font-weight: 500; margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 42px); font-weight: 700;
+      margin-bottom: 12px; line-height: 1.2;
+    }
+    .sec-sub {
+      color: var(--text-muted); font-size: 15px;
+      line-height: 1.7; max-width: 540px; margin-bottom: 40px;
+    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* ─── FEATURE SPLIT ─── */
+    .feature-split {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 40px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+    .feature-img { height: 420px; overflow: hidden; }
+    .feature-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .feature-split:hover .feature-img img { transform: scale(1.04); }
+    .feature-text {
+      padding: 48px 40px; background: white;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .feature-text .sec-eyebrow { margin-bottom: 10px; }
+    .feature-text h3 {
+      font-family: var(--font-display);
+      font-size: 30px; font-weight: 700; margin-bottom: 14px; line-height: 1.2;
+    }
+    .feature-text p {
+      color: var(--text-muted); font-size: 15px;
+      line-height: 1.75; margin-bottom: 22px;
+    }
+    .map-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 13px; font-weight: 500; color: var(--green-mid);
+      border: 1px solid var(--green-light); border-radius: 7px;
+      padding: 9px 16px; text-decoration: none;
+      transition: background 0.2s; width: fit-content;
+    }
+    .map-btn:hover { background: var(--green-pale); }
+
+    /* ─── DESTINATION CARDS ─── */
+    .dest-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .dest-card {
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border); background: white;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+    }
+    .dest-img-wrap { position: relative; height: 210px; overflow: hidden; }
+    .dest-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .dest-card:hover .dest-img-wrap img { transform: scale(1.07); }
+    .dest-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(10,92,54,0.88); color: white;
+      font-size: 11px; padding: 5px 12px; border-radius: 20px;
+      font-weight: 500; letter-spacing: 0.5px;
+    }
+    .dest-body { padding: 20px 22px 22px; }
+    .dest-name {
+      font-family: var(--font-display);
+      font-size: 20px; font-weight: 700; margin-bottom: 8px;
+    }
+    .dest-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+    .dest-footer { display: flex; align-items: center; justify-content: space-between; }
+    .dest-stars { font-size: 12px; color: var(--text-muted); }
+    .dest-stars strong { color: var(--gold); }
+
+    /* ─── GALLERY ─── */
+    .gallery-section { background: white; padding: 80px 40px; }
+    .gallery-inner { max-width: 1100px; margin: 0 auto; }
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 240px 200px 260px;
+      gap: 10px;
+    }
+    .gallery-item { border-radius: var(--radius); overflow: hidden; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item.wide { grid-column: span 2; }
+    .gallery-item.tall { grid-row: span 2; }
+
+    /* ─── EXPERIENCES ─── */
+    .exp-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .exp-card {
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border); background: white;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .exp-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+    .exp-img { height: 160px; overflow: hidden; }
+    .exp-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .exp-card:hover .exp-img img { transform: scale(1.08); }
+    .exp-body { padding: 16px 18px 20px; }
+    .exp-icon { font-size: 22px; margin-bottom: 8px; }
+    .exp-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin-bottom: 5px; }
+    .exp-sub { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ─── BOOKING ─── */
+    .booking-section {
+      background: var(--green-dark); color: white;
+      padding: 80px 40px; text-align: center;
+    }
+    .booking-inner { max-width: 760px; margin: 0 auto; }
+    .booking-section .sec-eyebrow { color: var(--green-soft); }
+    .booking-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px); font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .booking-section > .booking-inner > p {
+      opacity: 0.8; margin-bottom: 36px; font-size: 15px;
+    }
+    .booking-form {
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius-lg); padding: 32px;
+      border: 1px solid rgba(255,255,255,0.15);
+      text-align: left;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-group label {
+      font-size: 11px; opacity: 0.7;
+      text-transform: uppercase; letter-spacing: 1px; font-weight: 500;
+    }
+    .form-group select,
+    .form-group input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px; padding: 11px 14px;
+      color: white; font-size: 14px; width: 100%;
+      font-family: var(--font-body);
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group select:focus,
+    .form-group input:focus { border-color: var(--green-soft); }
+    .form-group select option { color: #333; background: white; }
+    .form-group input::placeholder { opacity: 0.5; }
+    .form-submit {
+      background: var(--green-soft); color: var(--green-dark);
+      padding: 14px 32px; border-radius: 9px;
+      font-size: 15px; font-weight: 500;
+      border: none; cursor: pointer; margin-top: 16px; width: 100%;
+      font-family: var(--font-body);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { background: white; transform: translateY(-1px); }
+
+    /* ─── TIPS ─── */
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .tip {
+      padding: 20px; border-left: 3px solid var(--green-light);
+      background: white; border-radius: 0 var(--radius) var(--radius) 0;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+    }
+    .tip-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .tip-text { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ─── MAP LINKS STRIP ─── */
+    .map-strip {
+      background: #f0f7f4; padding: 40px;
+      text-align: center; border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .map-strip h3 {
+      font-family: var(--font-display); font-size: 22px; font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .map-strip p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+    .map-links-grid {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    }
+    .map-link-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: white; color: var(--green-mid);
+      border: 1px solid var(--green-light); border-radius: 8px;
+      padding: 10px 18px; font-size: 13px; font-weight: 500;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+    }
+    .map-link-btn:hover { background: var(--green-pale); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #051810; color: white;
+      padding: 48px 40px 32px; text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 26px; font-weight: 700;
+      color: var(--green-soft); margin-bottom: 6px;
+    }
+    .footer-tagline { font-size: 13px; opacity: 0.5; margin-bottom: 24px; }
+    .footer-links {
+      display: flex; gap: 24px; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .footer-links a { color: var(--green-soft); text-decoration: none; font-size: 13px; opacity: 0.85; }
+    .footer-links a:hover { opacity: 1; }
+    .footer-copy { font-size: 12px; opacity: 0.4; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .section { padding: 56px 20px; }
+      .stats-bar { flex-wrap: wrap; }
+      .stat { padding: 16px 24px; }
+      .feature-split { grid-template-columns: 1fr; }
+      .feature-img { height: 260px; }
+      .form-row { grid-template-columns: 1fr; }
+      .gallery-mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item.wide { grid-column: span 2; }
+      .gallery-item.tall { grid-row: auto; }
+      footer { padding: 40px 20px 24px; }
+      .booking-section { padding: 56px 20px; }
+      .map-strip { padding: 40px 20px; }
+      .gallery-section { padding: 56px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Visit <span>Rwanda</span></a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <a class="nav-cta" href="#book">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">The Land of a Thousand Hills</div>
+    <h1>Discover<br><em>Rwanda</em></h1>
+    <p>Gorillas, savannahs, misty rainforests, and shimmering lakes — Africa's most extraordinary destination awaits.</p>
+    <div class="hero-btns">
+      <a class="btn-hero-primary" href="#destinations">Explore Destinations</a>
+      <a class="btn-hero-outline" href="#book">Plan My Trip</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">1,000+</div><div class="stat-lbl">Hills to explore</div></div>
+  <div class="stat"><div class="stat-num">700+</div><div class="stat-lbl">Bird species</div></div>
+  <div class="stat"><div class="stat-num">~600</div><div class="stat-lbl">Mountain gorillas</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">National Parks</div></div>
+  <div class="stat"><div class="stat-num">Big 5</div><div class="stat-lbl">In Akagera NP</div></div>
+</div>
+
+<!-- DESTINATIONS -->
+<div class="section" id="destinations">
+  <div class="sec-eyebrow">Where to go</div>
+  <div class="sec-title">Top destinations</div>
+  <p class="sec-sub">From misty gorilla forests to wide-open savannahs and crystal-clear lakes — Rwanda stuns in every direction.</p>
+
+  <!-- Feature: Volcanoes NP -->
+  <div class="feature-split">
+    <div class="feature-img">
+      <img
+        src="https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=900&q=85"
+        alt="Mountain gorilla in Volcanoes National Park Rwanda"
+        onerror="this.src='https://images.unsplash.com/photo-1516426122078-c23e76319801?w=900&q=85'">
+    </div>
+    <div class="feature-text">
+      <div class="sec-eyebrow">National Park · Featured</div>
+      <h3>Volcanoes National Park</h3>
+      <p>Home to the critically endangered mountain gorillas, Volcanoes National Park is the crown jewel of Rwandan tourism. Trek through bamboo forests and volcanic slopes for a face-to-face encounter you'll carry for the rest of your life.</p>
+      <a class="map-btn" href="https://www.google.com/maps/place/Volcanoes+National+Park,+Rwanda" target="_blank" rel="noopener">
+        📍 Open in Google Maps
+      </a>
+    </div>
+  </div>
+
+  <!-- Destination cards -->
+  <div class="dest-grid">
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=700&q=85" alt="Akagera National Park Rwanda safari" onerror="this.style.background='#EAF3DE'">
+        <span class="dest-badge">National Park</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Akagera National Park</div>
+        <p class="dest-desc">Rwanda's only savannah and Big Five territory. Dawn game drives, hippo-filled boat safaris on Lake Ihema, and over 500 bird species along the Akagera River.</p>
+        <div class="dest-footer">
+          <a class="map-btn" href="https://www.google.com/maps/place/Akagera+National+Park,+Rwanda" target="_blank" rel="noopener">📍 Google Maps</a>
+          <span class="dest-stars"><strong>★ 4.8</strong> · Safari</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="https://images.unsplash.com/photo-1582560475093-ba66accbc424?w=700&q=85" alt="Lake Kivu Rwanda shoreline sunset" onerror="this.style.background='#E6F1FB'">
+        <span class="dest-badge">Lake</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Lake Kivu</div>
+        <p class="dest-desc">A vast freshwater lake on the Congo border. Kayak between fishing islands, cruise at sunset, or sip coffee on the shore in Gisenyi or Kibuye.</p>
+        <div class="dest-footer">
+          <a class="map-btn" href="https://www.google.com/maps/place/Lake+Kivu,+Rwanda" target="_blank" rel="noopener">📍 Google Maps</a>
+          <span class="dest-stars"><strong>★ 4.7</strong> · Relaxation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=700&q=85" alt="Nyungwe Forest National Park Rwanda" onerror="this.style.background='#EAF3DE'">
+        <span class="dest-badge">Rainforest</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Nyungwe Forest NP</div>
+        <p class="dest-desc">Ancient montane rainforest with chimpanzees, colobus monkeys, and 310+ bird species. Walk the 200-metre suspended canopy walkway high above the trees.</p>
+        <div class="dest-footer">
+          <a class="map-btn" href="https://www.google.com/maps/place/Nyungwe+Forest+National+Park,+Rwanda" target="_blank" rel="noopener">📍 Google Maps</a>
+          <span class="dest-stars"><strong>★ 4.8</strong> · Adventure</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=700&q=85" alt="Kigali Rwanda city skyline" onerror="this.style.background='#FAEEDA'">
+        <span class="dest-badge">Capital City</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Kigali</div>
+        <p class="dest-desc">Africa's cleanest, safest city. Visit the Genocide Memorial, explore Inema Arts Center, shop at Kimironko Market, and taste exceptional Rwandan coffee and cuisine.</p>
+        <div class="dest-footer">
+          <a class="map-btn" href="https://www.google.com/maps/place/Kigali,+Rwanda" target="_blank" rel="noopener">📍 Google Maps</a>
+          <span class="dest-stars"><strong>★ 4.9</strong> · Culture</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=700&q=85" alt="Lakes Burera and Ruhondo Rwanda twin lakes" onerror="this.style.background='#E6F1FB'">
+        <span class="dest-badge">Hidden Gem</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Lakes Burera & Ruhondo</div>
+        <p class="dest-desc">Twin crater lakes nestled between the Virunga volcanoes. Peaceful boat rides, lush green islands, and jaw-dropping photography at sunrise and sunset.</p>
+        <div class="dest-footer">
+          <a class="map-btn" href="https://www.google.com/maps/place/Lake+Burera,+Rwanda" target="_blank" rel="noopener">📍 Google Maps</a>
+          <span class="dest-stars"><strong>★ 4.6</strong> · Scenic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <div class="dest-img-wrap">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=700&q=85" alt="Musanze Rwanda Virunga volcanoes hiking" onerror="this.style.background='#EEEDFE'">
+        <span class="dest-badge">Adventure</span>
+      </div>
+      <div class="dest-body">
+        <div class="dest-name">Musanze & the Caves</div>
+        <p class="dest-desc">Gateway to the Virungas. Explore ancient 35km lava-tube caves, hike Bisoke volcano to its crater lake, or discover Dian Fossey's grave on Mt. Karisimbi.</p>
+        <div class="dest-footer">
+          <a class="map-btn" href="https://www.google.com/maps/place/Musanze,+Rwanda" target="_blank" rel="noopener">📍 Google Maps</a>
+          <span class="dest-stars"><strong>★ 4.6</strong> · Hiking</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PHOTO GALLERY -->
+<div class="gallery-section" id="gallery">
+  <div class="gallery-inner">
+    <div class="sec-eyebrow">Visual journey</div>
+    <div class="sec-title">Rwanda in pictures</div>
+    <p class="sec-sub">Every corner of Rwanda is breathtaking — from misty volcanic peaks to golden savannah horizons.</p>
+
+    <div class="gallery-mosaic">
+      <!-- Row 1 -->
+      <div class="gallery-item wide">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1000&q=85" alt="Akagera savannah Rwanda game drive">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=600&q=85" alt="Mountain gorilla Volcanoes NP Rwanda">
+      </div>
+      <!-- Row 2 -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=85" alt="Virunga volcanic landscape Rwanda">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1582560475093-ba66accbc424?w=600&q=85" alt="Lake Kivu sunset Rwanda">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=85" alt="Nyungwe forest Rwanda canopy">
+      </div>
+      <!-- Row 3 -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=600&q=85" alt="Rwanda river and hills">
+      </div>
+      <div class="gallery-item wide">
+        <img src="https://images.unsplash.com/photo-1609198093173-14fc7c8fcd15?w=1000&q=85" alt="Rwanda thousand hills green landscape terracing">
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- EXPERIENCES -->
+<div class="section" id="experiences">
+  <div class="sec-eyebrow">Things to do</div>
+  <div class="sec-title">Unforgettable experiences</div>
+  <p class="sec-sub">Every encounter in Rwanda leaves a permanent mark — from wildlife to culture, nature, and food.</p>
+
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=500&q=80" alt="Gorilla trekking Rwanda">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">🦍</div>
+        <div class="exp-title">Gorilla trekking</div>
+        <p class="exp-sub">Track mountain gorillas through bamboo forest. Only 96 permits per day. A once-in-a-lifetime encounter.</p>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=500&q=80" alt="Big Five safari Akagera Rwanda">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">🦁</div>
+        <div class="exp-title">Big Five safari</div>
+        <p class="exp-sub">Dawn game drives in Akagera — lions, elephants, rhinos, leopards, and buffalo in one park.</p>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&q=80" alt="Nyungwe canopy walk Rwanda">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">🌿</div>
+        <div class="exp-title">Canopy walkway</div>
+        <p class="exp-sub">Walk a 200m suspended bridge above Nyungwe's ancient rainforest canopy — treetops all around you.</p>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1582560475093-ba66accbc424?w=500&q=80" alt="Lake Kivu boat safari Rwanda">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">🚣</div>
+        <div class="exp-title">Lake boat safaris</div>
+        <p class="exp-sub">Drift past hippos and kingfishers on Lake Ihema at sunset, or island-hop on Lake Kivu by kayak.</p>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=500&q=80" alt="Volcano hiking Rwanda Bisoke Karisimbi">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">🏔️</div>
+        <div class="exp-title">Volcano hiking</div>
+        <p class="exp-sub">Hike Bisoke to its crater lake or Karisimbi for sunrise above the clouds. Challenging and spectacular.</p>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=500&q=80" alt="Kigali food coffee culture Rwanda">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">☕</div>
+        <div class="exp-title">Kigali food & culture</div>
+        <p class="exp-sub">Single-origin coffee, art galleries, the Genocide Memorial, and buzzing rooftop restaurants in one of Africa's finest cities.</p>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=500&q=80" alt="Rwanda cultural dance Intore village">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">🎭</div>
+        <div class="exp-title">Cultural villages</div>
+        <p class="exp-sub">Watch Intore warrior dances, learn traditional basket weaving, and meet Batwa communities in their ancestral forest home.</p>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1609198093173-14fc7c8fcd15?w=500&q=80" alt="Cycling Rwanda hills villages">
+      </div>
+      <div class="exp-body">
+        <div class="exp-icon">🚴</div>
+        <div class="exp-title">Cycling the hills</div>
+        <p class="exp-sub">Pedal Rwanda's iconic rolling hills on guided cycling tours — passing tea plantations, villages, and panoramic viewpoints.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MAP LINKS STRIP -->
+<div class="map-strip">
+  <h3>Find your way around Rwanda</h3>
+  <p>Click any link to open the exact location directly in Google Maps</p>
+  <div class="map-links-grid">
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Rwanda" target="_blank" rel="noopener">🗺️ All of Rwanda</a>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Akagera+National+Park,+Rwanda" target="_blank" rel="noopener">🦁 Akagera NP</a>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Volcanoes+National+Park,+Rwanda" target="_blank" rel="noopener">🦍 Volcanoes NP</a>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Nyungwe+Forest+National+Park,+Rwanda" target="_blank" rel="noopener">🌿 Nyungwe NP</a>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Lake+Kivu,+Rwanda" target="_blank" rel="noopener">🌊 Lake Kivu</a>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Kigali,+Rwanda" target="_blank" rel="noopener">🏙️ Kigali</a>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Lake+Burera,+Rwanda" target="_blank" rel="noopener">🏞️ Lake Burera</a>
+    <a class="map-link-btn" href="https://www.google.com/maps/place/Musanze,+Rwanda" target="_blank" rel="noopener">⛰️ Musanze</a>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div class="booking-section" id="book">
+  <div class="booking-inner">
+    <div class="sec-eyebrow">Start planning</div>
+    <h2>Book your Rwanda trip</h2>
+    <p>Tell us what you're looking for and a certified Rwanda safari expert will craft your perfect itinerary — free.</p>
+
+    <div class="booking-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Destination</label>
+          <select>
+            <option>Volcanoes National Park</option>
+            <option>Akagera National Park</option>
+            <option>Lake Kivu</option>
+            <option>Nyungwe Forest NP</option>
+            <option>Kigali City</option>
+            <option>Full Rwanda Tour</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Experience type</label>
+          <select>
+            <option>Gorilla trekking</option>
+            <option>Big Five safari</option>
+            <option>Cultural tour</option>
+            <option>Bird watching</option>
+            <option>Canopy walk</option>
+            <option>Volcano hiking</option>
+            <option>Mixed adventure</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Arrival date</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Number of guests</label>
+          <select>
+            <option>1 guest</option>
+            <option>2 guests</option>
+            <option>3–5 guests</option>
+            <option>6–10 guests</option>
+            <option>Group (10+)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Budget range</label>
+          <select>
+            <option>Budget ($500–1,500)</option>
+            <option>Mid-range ($1,500–4,000)</option>
+            <option>Luxury ($4,000+)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Trip duration</label>
+          <select>
+            <option>3–4 days</option>
+            <option>5–7 days</option>
+            <option>8–10 days</option>
+            <option>2+ weeks</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your email address</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <button class="form-submit" onclick="alert('Murakoze cyane! 🇷🇼\n\nThank you! A Rwanda travel expert will contact you within 24 hours with your personalised itinerary.\n\nKaribu Rwanda — Welcome to Rwanda!')">
+        Request My Free Itinerary →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TRAVEL TIPS -->
+<div class="section">
+  <div class="sec-eyebrow">Before you go</div>
+  <div class="sec-title">Travel tips</div>
+  <p class="sec-sub">Everything you need to know to plan a smooth and unforgettable Rwanda trip.</p>
+
+  <div class="tips-grid">
+    <div class="tip">
+      <div class="tip-title">Best time to visit</div>
+      <p class="tip-text">June–September (dry season) is best for gorilla trekking and game drives. December–February also offers dry, clear skies.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Gorilla permits</div>
+      <p class="tip-text">Book well in advance — only 96 spots daily across 8 gorilla groups. Permits cost $1,500 USD per person per trek.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Visa requirements</div>
+      <p class="tip-text">Most nationalities receive a visa on arrival or via the e-visa portal. African Union citizens enter visa-free.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Currency</div>
+      <p class="tip-text">Rwandan Franc (RWF). USD is widely accepted at hotels, parks, and lodges. Cards work in Kigali and major spots.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Health & vaccinations</div>
+      <p class="tip-text">Yellow fever vaccination required. Malaria prophylaxis recommended. Rwanda has excellent private clinics in Kigali.</p>
+    </div>
+    <div class="tip">
+      <div class="tip-title">Getting around</div>
+      <p class="tip-text">All parks are 2–4 hours from Kigali. Hire a 4WD with a knowledgeable local guide for the very best experience.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Visit Rwanda 🇷🇼</div>
+  <div class="footer-tagline">The Land of a Thousand Hills · Karibu sana</div>
+  <div class="footer-links">
+    <a href="https://www.visitrwanda.com" target="_blank" rel="noopener">Official Tourism Site</a>
+    <a href="https://www.google.com/maps/place/Rwanda" target="_blank" rel="noopener">Rwanda on Google Maps</a>
+    <a href="https://www.google.com/maps/place/Akagera+National+Park,+Rwanda" target="_blank" rel="noopener">Akagera NP Map</a>
+    <a href="https://www.google.com/maps/place/Volcanoes+National+Park,+Rwanda" target="_blank" rel="noopener">Volcanoes NP Map</a>
+    <a href="https://www.google.com/maps/place/Nyungwe+Forest+National+Park,+Rwanda" target="_blank" rel="noopener">Nyungwe NP Map</a>
+    <a href="https://www.google.com/maps/place/Lake+Kivu,+Rwanda" target="_blank" rel="noopener">Lake Kivu Map</a>
+  </div>
+  <div class="footer-copy">© 2026 Visit Rwanda · All rights reserved · Made with ♥ for the Land of a Thousand Hills</div>
+</footer>
+
+</body>
+</html>
